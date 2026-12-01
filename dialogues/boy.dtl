@@ -23,8 +23,8 @@ elif {NPCs.has_met_boy} == true:
 else:
 	[signal arg="face_player"]
 	boy: Hey!
-	set {NPCs.has_met_boy} = true
 	boy: You made it out!
+	set {NPCs.has_met_boy} = true
 	set {NPCs.has_talked_to_boy} = true
 	[end_timeline]
 set

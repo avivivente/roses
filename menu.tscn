@@ -124,7 +124,6 @@ grow_vertical = 2
 texture = ExtResource("14_jspdm")
 
 [node name="FadeOverlay" parent="." unique_id=141250735 instance=ExtResource("16_gd0jp")]
-visible = false
 
 [node name="fade_timer" type="Timer" parent="FadeOverlay" unique_id=1093045485]
 wait_time = 2.0

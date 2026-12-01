@@ -31,6 +31,7 @@ InteractionManager="*uid://c5h8ahs8n03po"
 FootstepSoundManager="*uid://b12q2rvil1jrg"
 Menuscreen="*uid://3r0y1m13euur"
 ConfigFileHandler="*uid://b7hytv6pea5ds"
+ForceReset="*uid://x8x6qejw6ldp"
 
 [debug]
 
@@ -70,6 +71,7 @@ directories/dtl_directory={
 "leticia_walk_in": "res://Dialogues/leticia_walk_in.dtl",
 "no_going_back": "res://Dialogues/no_going_back.dtl",
 "rose": "res://Dialogues/rose.dtl",
+"talk_to_boy": "res://Dialogues/talk_to_boy.dtl",
 "talk_to_old_lady": "res://Dialogues/talk_to_old_lady.dtl",
 "task1": "res://Dialogues/task1.dtl",
 "task1done": "res://Dialogues/task1done.dtl"
@@ -224,6 +226,11 @@ inventory={
 "hide hud"={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":72,"key_label":0,"unicode":104,"location":0,"echo":false,"script":null)
+]
+}
+force_reset={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":true,"shift_pressed":true,"ctrl_pressed":true,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":82,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

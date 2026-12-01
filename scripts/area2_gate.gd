@@ -12,8 +12,6 @@ var player_in_area: bool = false
 func _ready():
 	if State.area2_gate_opened:
 		animation_player.play("has_opened_gate")
-		interaction_collision.set_deferred("disabled", true)
-		collision_shape_2d.set_deferred("disabled", true)
 	else:
 		Dialogic.signal_event.connect(_on_dialogic_signal)
 		Dialogic.timeline_ended.connect(dialogue_ended)
@@ -31,9 +29,7 @@ func _open_gate():
 		if is_open: return
 		
 		is_open = true
-		collision_shape_2d.set_deferred("disabled", true)
 		State.area2_gate_opened = true
-		interaction_collision.set_deferred("disabled", true)
 		player.can_move = true
 
 func dialogue_ended():

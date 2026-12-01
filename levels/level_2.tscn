@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ct2r2j3idsopk" path="res://scene/boy.tscn" id="23_itbe0"]
 [ext_resource type="PackedScene" uid="uid://bncikc6aaaj8k" path="res://scene/controls.tscn" id="23_xrja0"]
 [ext_resource type="Script" uid="uid://c58dwplv4rr8b" path="res://scripts/boy_disappeared.gd" id="24_xrja0"]
+[ext_resource type="Script" uid="uid://bsd2cxytjssax" path="res://scripts/talk_to_boy.gd" id="25_he6wg"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_ngvhw"]
 resource_name = "Jumpscare"
@@ -1013,6 +1014,12 @@ size = Vector2(128, 256)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ggnbx"]
 size = Vector2(1408, 736)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nssrp"]
+size = Vector2(2048, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqt73"]
+size = Vector2(128, 1152)
+
 [node name="LevelRoot" type="Node2D" unique_id=87040570]
 z_as_relative = false
 y_sort_enabled = true
@@ -1190,10 +1197,24 @@ script = ExtResource("24_xrja0")
 position = Vector2(64, -112)
 shape = SubResource("RectangleShape2D_ggnbx")
 
+[node name="TalkToBoy" type="Area2D" parent="." unique_id=1873144482]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("25_he6wg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TalkToBoy" unique_id=1121849667]
+position = Vector2(-128, 2112)
+shape = SubResource("RectangleShape2D_nssrp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="TalkToBoy" unique_id=2101641362]
+position = Vector2(960, 1600)
+shape = SubResource("RectangleShape2D_jqt73")
+
 [connection signal="body_entered" from="HasEnteredCave" to="HasEnteredCave" method="_on_body_entered"]
 [connection signal="body_entered" from="Boy/Area2D" to="Boy" method="_on_area_2d_body_entered"]
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
 [connection signal="body_exited" from="Area2D" to="Area2D" method="_on_body_exited"]
+[connection signal="body_entered" from="TalkToBoy" to="TalkToBoy" method="_on_body_entered"]
 
 [editable path="Doors/Door_Grass"]
 [editable path="Doors/Door_Base1"]
